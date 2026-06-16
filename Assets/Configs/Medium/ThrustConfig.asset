@@ -15,3 +15,4 @@ MonoBehaviour:
   targetThrustTime: 1
   actualThrustRiseTime: 3
   actualThrustFallTime: 1.5
+  thrustForce: 122625

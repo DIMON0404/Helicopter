@@ -1,4 +1,5 @@
-﻿using UI;
+﻿using SimulatorModules.Thrust;
+using UI;
 using UnityEngine;
 
 namespace SimulatorModules
@@ -8,11 +9,18 @@ namespace SimulatorModules
         [SerializeField] private ThrustConfig thrustConfig;
         [SerializeField] private ThrustView thrustView;
 
+        private IThrustApply thrustApplyObject;
+        
         private float targetThrustValue = 0f;
         private float currentThrustValue = 0f;
 
         private bool updateActualValueFlag = true;
 
+        public void Init(IThrustApply thrustApplyParam)
+        {
+            thrustApplyObject = thrustApplyParam;
+        }
+        
         public void RiseThrust(float value)
         {
             SetThrustValueAndUpdate(targetThrustValue + (value / thrustConfig.TargetThrustTime));
@@ -49,6 +57,13 @@ namespace SimulatorModules
         }
 
         private void FixedUpdate()
+        {
+            AdjustThrust();
+            
+            thrustApplyObject.ApplyThrust(new IThrustApply.Thrust(currentThrustValue * thrustConfig.ThrustForce));
+        }
+
+        private void AdjustThrust()
         {
             if (Mathf.Approximately(currentThrustValue, targetThrustValue))
             {

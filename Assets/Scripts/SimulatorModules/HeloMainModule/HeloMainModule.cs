@@ -1,0 +1,88 @@
+using System.Linq;
+using Input;
+using UnityEngine;
+
+namespace SimulatorModules.HeloMainModule
+{
+    public sealed class HeloMainModule : MonoBehaviour, ICommandReceiver
+    {
+        [SerializeField] private InputManager inputManager;
+        [SerializeField] private HeloSimulationModel heloSimulationModel;
+        
+        [SerializeField] private ThrustModule thrustModule;
+
+        private void Start()
+        {
+            inputManager.SubscribeToCommand(this);
+            thrustModule.Init(heloSimulationModel);
+        }
+
+        public void OnCommands(CommandsScope commands)
+        {
+            ProcessThrustCommands(commands);
+        }
+
+        private void ProcessThrustCommands(CommandsScope commands)
+        {
+            var thrustCommand = FilterCommands<ThrustCommand>(commands, "Thrust");
+            if (thrustCommand == null)
+            {
+                return;
+            }
+
+            switch (thrustCommand.CommandDirection)
+            {
+                case UpDownCommand.Direction.Up:
+                    thrustModule.RiseThrust(commands.DeltaTime);
+                    break;
+                case UpDownCommand.Direction.Down:
+                    thrustModule.FallThrust(commands.DeltaTime);
+                    break;
+                default:
+                    Debug.LogError($"Unknown thrust direction {thrustCommand.CommandDirection}");
+                    break;
+            }
+        }
+
+        private TCommand FilterCommands<TCommand>(CommandsScope commands, string module) where TCommand : Command
+        {
+            var filteredCommands = commands.Commands.OfType<TCommand>().ToList();
+            if (filteredCommands.Count == 0)
+            {
+                return null;
+            }
+
+            if (filteredCommands.Count > 2)
+            {
+                Debug.LogError("Too many " + module + " commands. Skip thrust");
+                return null;
+            }
+
+            if (filteredCommands.Count == 2)
+            {
+                if (filteredCommands[0] is UpDownCommand upDownCommand1 &&
+                    filteredCommands[1] is UpDownCommand upDownCommand2)
+                {
+                    if (upDownCommand1.CommandDirection != upDownCommand2.CommandDirection)
+                    {
+                        // Counter commands
+                        return null;
+                    }
+                }
+                else if (filteredCommands[0] is LeftRightCommand leftRightCommand1 &&
+                         filteredCommands[1] is LeftRightCommand leftRightCommand2)
+                {
+                    if (leftRightCommand1.CommandDirection != leftRightCommand2.CommandDirection)
+                    {
+                        // Counter commands
+                        return null;
+                    }
+                }
+                
+                Debug.LogError("A few the same " + module + " commands.");
+            }
+
+            return filteredCommands[0];
+        }
+    }
+}
