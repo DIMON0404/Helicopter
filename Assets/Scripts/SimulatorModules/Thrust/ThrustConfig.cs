@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace SimulatorModules
+namespace SimulatorModules.Thrust
 {
     [CreateAssetMenu(fileName = "ThrustConfig", menuName = "CreateAsset/ThrustConfig")]
     public sealed class ThrustConfig : ScriptableObject

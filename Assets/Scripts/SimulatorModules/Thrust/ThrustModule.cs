@@ -59,6 +59,11 @@ namespace SimulatorModules
         private void FixedUpdate()
         {
             AdjustThrust();
+
+            if (currentThrustValue == 0f)
+            {
+                return;
+            }
             
             thrustApplyObject.ApplyThrust(new IThrustApply.Thrust(currentThrustValue * thrustConfig.ThrustForce));
         }

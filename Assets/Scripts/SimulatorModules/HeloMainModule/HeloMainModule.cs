@@ -1,5 +1,6 @@
 using System.Linq;
 using Input;
+using SimulatorModules.Pitch;
 using UnityEngine;
 
 namespace SimulatorModules.HeloMainModule
@@ -10,16 +11,19 @@ namespace SimulatorModules.HeloMainModule
         [SerializeField] private HeloSimulationModel heloSimulationModel;
         
         [SerializeField] private ThrustModule thrustModule;
+        [SerializeField]  private PitchModule pitchModule;
 
         private void Start()
         {
             inputManager.SubscribeToCommand(this);
             thrustModule.Init(heloSimulationModel);
+            pitchModule.Init(heloSimulationModel);
         }
 
         public void OnCommands(CommandsScope commands)
         {
             ProcessThrustCommands(commands);
+            ProcessPitchCommands(commands);
         }
 
         private void ProcessThrustCommands(CommandsScope commands)
@@ -40,6 +44,29 @@ namespace SimulatorModules.HeloMainModule
                     break;
                 default:
                     Debug.LogError($"Unknown thrust direction {thrustCommand.CommandDirection}");
+                    break;
+            }
+        }
+
+        private void ProcessPitchCommands(CommandsScope commands)
+        {
+            var pitchCommand = FilterCommands<PitchCommand>(commands, "Pitch");
+            if (pitchCommand == null)
+            {
+                pitchModule.Release(commands.DeltaTime);
+                return;
+            }
+
+            switch (pitchCommand.CommandDirection)
+            {
+                case UpDownCommand.Direction.Up:
+                    pitchModule.ApplyForward(commands.DeltaTime);
+                    break;
+                case UpDownCommand.Direction.Down:
+                    pitchModule.ApplyBackward(commands.DeltaTime);
+                    break;
+                default:
+                    Debug.LogError($"Unknown pitch direction {pitchCommand.CommandDirection}");
                     break;
             }
         }

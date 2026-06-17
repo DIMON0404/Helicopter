@@ -4,6 +4,6 @@
     {
         public void ApplyThrust(Thrust thrust);
         
-        public record Thrust(float ThrustValue);
+        public sealed record Thrust(float ThrustValue);
     }
 }

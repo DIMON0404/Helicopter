@@ -458,7 +458,6 @@ GameObject:
   - component: {fileID: 6663456219135605860}
   - component: {fileID: 5222465039180043512}
   - component: {fileID: 1837639980027381301}
-  - component: {fileID: 1963667734345276196}
   - component: {fileID: 2765317669094243844}
   - component: {fileID: 83648923395924161}
   m_Layer: 0
@@ -486,6 +485,7 @@ Transform:
   - {fileID: 4626353316830423274}
   - {fileID: 1383105971719819984}
   - {fileID: 687026831074165854}
+  - {fileID: 998784293726333066}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5222465039180043512
@@ -502,7 +502,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.HeloMainModule.HeloModule
   inputManager: {fileID: 0}
   heloSimulationModel: {fileID: 1837639980027381301}
-  thrustModule: {fileID: 1963667734345276196}
+  thrustModule: {fileID: 4320197838314330036}
+  pitchModule: {fileID: 448218080215794637}
 --- !u!114 &1837639980027381301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,20 +520,7 @@ MonoBehaviour:
     model: {fileID: 2765317669094243844}
     massCenter: {fileID: 687026831074165854}
     rotorPoint: {fileID: 4122651113661004257}
---- !u!114 &1963667734345276196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6053320383316464301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e9ae69130d24e579e02986e9cf7406e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.ThrustModule
-  thrustConfig: {fileID: 11400000, guid: 5e2c6b9d0826a8148ad3abc16d188ef3, type: 2}
-  thrustView: {fileID: 0}
+    size: {x: 3, y: 6, z: 14}
 --- !u!54 &2765317669094243844
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -543,7 +531,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 5000
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -554,12 +542,12 @@ Rigidbody:
     serializedVersion: 2
     m_Bits: 0
   m_ImplicitCom: 0
-  m_ImplicitTensor: 1
+  m_ImplicitTensor: 0
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &83648923395924161
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -567,7 +555,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6053320383316464301}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 54c3c48acd704294982fe5e1f1b6987d, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -865,3 +853,63 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &8549798001890484329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 998784293726333066}
+  - component: {fileID: 4320197838314330036}
+  - component: {fileID: 448218080215794637}
+  m_Layer: 0
+  m_Name: AdditionalModules
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &998784293726333066
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8549798001890484329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6663456219135605860}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4320197838314330036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8549798001890484329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e9ae69130d24e579e02986e9cf7406e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.ThrustModule
+  thrustConfig: {fileID: 11400000, guid: 5e2c6b9d0826a8148ad3abc16d188ef3, type: 2}
+  thrustView: {fileID: 0}
+--- !u!114 &448218080215794637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8549798001890484329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422e9b6244bd422291d533de55671f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Pitch.PitchModule
+  pitchConfig: {fileID: 11400000, guid: 7b825378ecdac814cb7e2739c257e7be, type: 2}
