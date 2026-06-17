@@ -1,5 +1,6 @@
 ﻿using System;
 using SimulatorModules.Thrust;
+using UI;
 using UnityEngine;
 
 namespace SimulatorModules.HeloMainModule
@@ -17,6 +18,26 @@ namespace SimulatorModules.HeloMainModule
         public void ApplyThrust(IThrustApply.Thrust thrust)
         {
             parts.Model.AddForceAtPosition(parts.RotorPoint.up * thrust.ThrustValue, parts.RotorPoint.position, ForceMode.Force);
+        }
+
+        public UIStats.Stats CollectStats()
+        {
+            Vector3 transformForward = parts.Model.transform.forward;
+            Vector3 flatForward = Vector3.ProjectOnPlane(transformForward, Vector3.up).normalized;
+            float pitchAngle = Vector3.SignedAngle(flatForward, transformForward, Vector3.right);
+
+            Vector3 transformRight = parts.Model.transform.right;
+            Vector3 flatRight = Vector3.ProjectOnPlane(transformRight, Vector3.up).normalized;
+            float rollAngle =  Vector3.SignedAngle(flatRight, transformRight, Vector3.back);
+            
+            UIStats.Stats stats = new UIStats.Stats(
+                Attitude: parts.MassCenter.position.y,
+                PitchAngle: pitchAngle,
+                YawAngle: parts.Model.transform.eulerAngles.y,
+                RollAngle: rollAngle
+            );
+
+            return stats;
         }
 
         [Serializable]

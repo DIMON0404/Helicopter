@@ -697,6 +697,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 209603633}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &231630018 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1492198222558346586, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+  m_PrefabInstance: {fileID: 1605064026019045572}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 419c49495ce744aca14af7e01159f97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.VerticalDashboard
 --- !u!1 &250425663
 GameObject:
   m_ObjectHideFlags: 0
@@ -3728,6 +3739,50 @@ PrefabInstance:
       propertyPath: thrustModule
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2015781218051909277, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2015781218051909277, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2015781218051909277, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638769772697207465, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638769772697207465, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638769772697207465, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2638769772697207465, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4084853478831391389, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4084853478831391389, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4084853478831391389, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4084853478831391389, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4394869498190084189, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3818,10 +3873,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5363727413617811247, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
       propertyPath: m_Name
-      value: Canvas
+      value: HUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206250005353380014, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206250005353380014, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6206250005353380014, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6356569429582005620, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
       propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851949112524679195, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851949112524679195, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851949112524679195, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -3864,15 +3943,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI.HorizontalDashboard
 --- !u!114 &1605064026019045576 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1492198222558346586, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3595238640392326776, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
   m_PrefabInstance: {fileID: 1605064026019045572}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 419c49495ce744aca14af7e01159f97b, type: 3}
+  m_Script: {fileID: 11500000, guid: f75d5d2c6d9348d7beacadc8afae45dd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI.VerticalDashboard
+  m_EditorClassIdentifier: Assembly-CSharp::UI.UIStats
 --- !u!1001 &2083756667287581895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3884,7 +3963,7 @@ PrefabInstance:
     - target: {fileID: 448218080215794637, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
       propertyPath: pitchDashboard
       value: 
-      objectReference: {fileID: 1605064026019045576}
+      objectReference: {fileID: 231630018}
     - target: {fileID: 1542191888617574750, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -3945,6 +4024,10 @@ PrefabInstance:
       propertyPath: thrustView
       value: 
       objectReference: {fileID: 1397223361}
+    - target: {fileID: 5222465039180043512, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
+      propertyPath: uiStats
+      value: 
+      objectReference: {fileID: 1605064026019045576}
     - target: {fileID: 5222465039180043512, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
       propertyPath: inputManager
       value: 
