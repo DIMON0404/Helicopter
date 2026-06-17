@@ -1,5 +1,6 @@
 ﻿using SimulatorModules.Thrust;
 using SimulatorModules.Utils;
+using UI;
 using UnityEngine;
 
 namespace SimulatorModules.Yaw
@@ -7,6 +8,7 @@ namespace SimulatorModules.Yaw
     public sealed class YawModule : MonoBehaviour
     {
         [SerializeField] private YawConfig yawConfig;
+        [SerializeField] private HorizontalDashboard yawDashboard;
         
         private IYawApply yawApplyObject;
         private SmoothForceApply smoothForceApply;
@@ -35,6 +37,14 @@ namespace SimulatorModules.Yaw
             smoothForceApply.Reset(value);
         }
 
+        public void Update()
+        {
+            if (smoothForceApply.GetAndResetUpdateValueFlag())
+            {
+                yawDashboard.SetValue(smoothForceApply.CurrentValue);
+            }
+        }
+        
         private void FixedUpdate()
         {
             smoothForceApply.Advance(Time.fixedDeltaTime);

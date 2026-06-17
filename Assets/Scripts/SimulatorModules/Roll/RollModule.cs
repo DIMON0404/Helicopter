@@ -1,5 +1,7 @@
-﻿using SimulatorModules.Thrust;
+﻿using System;
+using SimulatorModules.Thrust;
 using SimulatorModules.Utils;
+using UI;
 using UnityEngine;
 
 namespace SimulatorModules.Roll
@@ -7,6 +9,7 @@ namespace SimulatorModules.Roll
     public sealed class RollModule : MonoBehaviour
     {
         [SerializeField] private RollConfig rollConfig;
+        [SerializeField] private HorizontalDashboard rollDashboard;
         
         private IRollApply rollApplyObject;
         private SmoothForceApply smoothForceApply;
@@ -33,6 +36,14 @@ namespace SimulatorModules.Roll
         public void Release(float value)
         {
             smoothForceApply.Reset(value);
+        }
+
+        public void Update()
+        {
+            if (smoothForceApply.GetAndResetUpdateValueFlag())
+            {
+                rollDashboard.SetValue(smoothForceApply.CurrentValue);
+            }
         }
 
         private void FixedUpdate()

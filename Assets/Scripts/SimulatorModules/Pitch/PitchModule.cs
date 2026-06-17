@@ -1,5 +1,6 @@
 ﻿using SimulatorModules.Thrust;
 using SimulatorModules.Utils;
+using UI;
 using UnityEngine;
 
 namespace SimulatorModules.Pitch
@@ -7,6 +8,7 @@ namespace SimulatorModules.Pitch
     public class PitchModule : MonoBehaviour
     {
         [SerializeField] private PitchConfig pitchConfig;
+        [SerializeField] private VerticalDashboard pitchDashboard;
         
         private IPitchApply pitchApplyObject;
         private SmoothForceApply smoothForceApply;
@@ -41,6 +43,14 @@ namespace SimulatorModules.Pitch
         public void Release(float value)
         {
             smoothForceApply.Reset(value);
+        }
+        
+        public void Update()
+        {
+            if (smoothForceApply.GetAndResetUpdateValueFlag())
+            {
+                pitchDashboard.SetValue(smoothForceApply.CurrentValue);
+            }
         }
 
         private void FixedUpdate()
