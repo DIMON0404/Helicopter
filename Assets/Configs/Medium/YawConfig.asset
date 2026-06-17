@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a94cb49671845089d03600c1bce792a, type: 3}
   m_Name: YawConfig
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Yaw.YawConfig
-  yawForce: 3000
+  yawForce: 100000
   yawApplyTime: 0.2
   yawResetTime: 0.2
