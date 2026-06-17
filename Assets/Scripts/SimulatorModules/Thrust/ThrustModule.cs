@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SimulatorModules
 {
-    public sealed class ThrustModule : MonoBehaviour
+    public sealed class ThrustModule : MonoBehaviour, IThrustProvider
     {
         [SerializeField] private ThrustConfig thrustConfig;
         [SerializeField] private ThrustView thrustView;
@@ -15,6 +15,8 @@ namespace SimulatorModules
         private float currentThrustValue = 0f;
 
         private bool updateActualValueFlag = true;
+        
+        public float CurrentThrustValue => currentThrustValue;
 
         public void Init(IThrustApply thrustApplyParam)
         {

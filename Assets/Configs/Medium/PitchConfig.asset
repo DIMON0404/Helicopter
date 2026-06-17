@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe530fe4ed7c4fa5bdeb6c162e0deada, type: 3}
   m_Name: PitchConfig
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Pitch.PitchConfig
-  pitchForce: 45000
+  pitchForce: 24000
   pitchApplyTime: 0.2
   pitchResetTime: 0.2
   pitchDamping: 4

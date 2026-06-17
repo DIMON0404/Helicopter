@@ -1,6 +1,7 @@
 using System.Linq;
 using Input;
 using SimulatorModules.Pitch;
+using SimulatorModules.Roll;
 using UnityEngine;
 
 namespace SimulatorModules.HeloMainModule
@@ -12,18 +13,21 @@ namespace SimulatorModules.HeloMainModule
         
         [SerializeField] private ThrustModule thrustModule;
         [SerializeField]  private PitchModule pitchModule;
+        [SerializeField]  private RollModule rollModule;
 
         private void Start()
         {
             inputManager.SubscribeToCommand(this);
             thrustModule.Init(heloSimulationModel);
-            pitchModule.Init(heloSimulationModel);
+            pitchModule.Init(heloSimulationModel, thrustModule);
+            rollModule.Init(heloSimulationModel, thrustModule);
         }
 
         public void OnCommands(CommandsScope commands)
         {
             ProcessThrustCommands(commands);
             ProcessPitchCommands(commands);
+            ProcessRollCommands(commands);
         }
 
         private void ProcessThrustCommands(CommandsScope commands)
@@ -67,6 +71,29 @@ namespace SimulatorModules.HeloMainModule
                     break;
                 default:
                     Debug.LogError($"Unknown pitch direction {pitchCommand.CommandDirection}");
+                    break;
+            }
+        }
+        
+        private void ProcessRollCommands(CommandsScope commands)
+        {
+            var rollCommand = FilterCommands<RollCommand>(commands, "Pitch");
+            if (rollCommand == null)
+            {
+                rollModule.Release(commands.DeltaTime);
+                return;
+            }
+
+            switch (rollCommand.CommandDirection)
+            {
+                case LeftRightCommand.Direction.Left:
+                    rollModule.ApplyLeft(commands.DeltaTime);
+                    break;
+                case LeftRightCommand.Direction.Right:
+                    rollModule.ApplyRight(commands.DeltaTime);
+                    break;
+                default:
+                    Debug.LogError($"Unknown pitch direction {rollCommand.CommandDirection}");
                     break;
             }
         }

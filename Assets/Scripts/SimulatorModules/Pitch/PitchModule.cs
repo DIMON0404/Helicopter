@@ -1,4 +1,5 @@
-﻿using SimulatorModules.Utils;
+﻿using SimulatorModules.Thrust;
+using SimulatorModules.Utils;
 using UnityEngine;
 
 namespace SimulatorModules.Pitch
@@ -9,15 +10,17 @@ namespace SimulatorModules.Pitch
         
         private IPitchApply pitchApplyObject;
         private SmoothForceApply smoothForceApply;
+        private IThrustProvider thrustProvider;
 
         private IPitchApply.PitchAutoLeveling autoLeveling;
 
-        public void Init(IPitchApply pitchApplyParam)
+        public void Init(IPitchApply pitchApplyParam, IThrustProvider thrustProviderParam)
         {
             pitchApplyObject = pitchApplyParam;
             smoothForceApply =
                 new SmoothForceApply(new SmoothForceApply.SmoothForceApplyParams(
                     pitchConfig.PitchApplyTime, pitchConfig.PitchResetTime));
+            thrustProvider = thrustProviderParam;
 
             autoLeveling = new IPitchApply.PitchAutoLeveling(
                 pitchConfig.PitchDamping,
@@ -46,7 +49,7 @@ namespace SimulatorModules.Pitch
 
             if (smoothForceApply.CurrentValue != 0f)
             {
-                pitchApplyObject.ApplyPitch(new IPitchApply.Pitch(smoothForceApply.CurrentValue * pitchConfig.PitchForce));
+                pitchApplyObject.ApplyPitch(new IPitchApply.Pitch(smoothForceApply.CurrentValue * pitchConfig.PitchForce * thrustProvider.CurrentThrustValue));
             }
             else
             {
