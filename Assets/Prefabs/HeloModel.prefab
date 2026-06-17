@@ -504,6 +504,7 @@ MonoBehaviour:
   thrustModule: {fileID: 4320197838314330036}
   pitchModule: {fileID: 448218080215794637}
   rollModule: {fileID: 7786423604672353737}
+  yawModule: {fileID: 2237930131964349935}
 --- !u!114 &1837639980027381301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -844,6 +845,7 @@ GameObject:
   - component: {fileID: 4320197838314330036}
   - component: {fileID: 448218080215794637}
   - component: {fileID: 7786423604672353737}
+  - component: {fileID: 2237930131964349935}
   m_Layer: 0
   m_Name: AdditionalModules
   m_TagString: Untagged
@@ -906,3 +908,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Roll.RollModule
   rollConfig: {fileID: 11400000, guid: f83d9983adba4f146be273ab9f4eef0e, type: 2}
+--- !u!114 &2237930131964349935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8549798001890484329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 258f3f1780bb4697b866334e113bc0ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Yaw.YawModule
+  yawConfig: {fileID: 11400000, guid: 870a6ddbfd16a994a96aaa57722bd8e4, type: 2}

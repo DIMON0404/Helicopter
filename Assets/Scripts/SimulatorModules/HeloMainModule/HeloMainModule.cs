@@ -2,6 +2,7 @@ using System.Linq;
 using Input;
 using SimulatorModules.Pitch;
 using SimulatorModules.Roll;
+using SimulatorModules.Yaw;
 using UnityEngine;
 
 namespace SimulatorModules.HeloMainModule
@@ -12,8 +13,9 @@ namespace SimulatorModules.HeloMainModule
         [SerializeField] private HeloSimulationModel heloSimulationModel;
         
         [SerializeField] private ThrustModule thrustModule;
-        [SerializeField]  private PitchModule pitchModule;
-        [SerializeField]  private RollModule rollModule;
+        [SerializeField] private PitchModule pitchModule;
+        [SerializeField] private RollModule rollModule;
+        [SerializeField] private YawModule yawModule;
 
         private void Start()
         {
@@ -21,6 +23,7 @@ namespace SimulatorModules.HeloMainModule
             thrustModule.Init(heloSimulationModel);
             pitchModule.Init(heloSimulationModel, thrustModule);
             rollModule.Init(heloSimulationModel, thrustModule);
+            yawModule.Init(heloSimulationModel, thrustModule);
         }
 
         public void OnCommands(CommandsScope commands)
@@ -28,6 +31,7 @@ namespace SimulatorModules.HeloMainModule
             ProcessThrustCommands(commands);
             ProcessPitchCommands(commands);
             ProcessRollCommands(commands);
+            ProcessYawCommands(commands);
         }
 
         private void ProcessThrustCommands(CommandsScope commands)
@@ -94,6 +98,29 @@ namespace SimulatorModules.HeloMainModule
                     break;
                 default:
                     Debug.LogError($"Unknown pitch direction {rollCommand.CommandDirection}");
+                    break;
+            }
+        }
+        
+        private void ProcessYawCommands(CommandsScope commands)
+        {
+            var yawCommand = FilterCommands<YawCommand>(commands, "Pitch");
+            if (yawCommand == null)
+            {
+                yawModule.Release(commands.DeltaTime);
+                return;
+            }
+
+            switch (yawCommand.CommandDirection)
+            {
+                case LeftRightCommand.Direction.Left:
+                    yawModule.ApplyLeft(commands.DeltaTime);
+                    break;
+                case LeftRightCommand.Direction.Right:
+                    yawModule.ApplyRight(commands.DeltaTime);
+                    break;
+                default:
+                    Debug.LogError($"Unknown pitch direction {yawCommand.CommandDirection}");
                     break;
             }
         }
