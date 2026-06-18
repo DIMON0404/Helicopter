@@ -22,19 +22,34 @@ namespace SimulatorModules.HeloMainModule
 
         public UIStats.Stats CollectStats()
         {
-            Vector3 transformForward = parts.Model.transform.forward;
+            Rigidbody model = parts.Model;
+            Vector3 transformForward = model.transform.forward;
             Vector3 flatForward = Vector3.ProjectOnPlane(transformForward, Vector3.up).normalized;
             float pitchAngle = Vector3.SignedAngle(flatForward, transformForward, Vector3.right);
 
-            Vector3 transformRight = parts.Model.transform.right;
+            Vector3 transformRight = model.transform.right;
             Vector3 flatRight = Vector3.ProjectOnPlane(transformRight, Vector3.up).normalized;
             float rollAngle =  Vector3.SignedAngle(flatRight, transformRight, Vector3.back);
+
+            Vector3 transformedVelocity = model.transform.InverseTransformDirection(model.linearVelocity);
+            Vector3 transformedAngularVelocity = model.transform.InverseTransformDirection(model.angularVelocity);
             
             UIStats.Stats stats = new UIStats.Stats(
+                XPose: parts.MassCenter.position.x,
+                YPose: parts.MassCenter.position.z,
                 Attitude: parts.MassCenter.position.y,
+
+                AttitudeSpeed: model.linearVelocity.y,
+                ForwardSpeed: transformedVelocity.z,
+                SideSpeed: transformedVelocity.x,
+                
                 PitchAngle: pitchAngle,
-                YawAngle: parts.Model.transform.eulerAngles.y,
-                RollAngle: rollAngle
+                YawAngle: model.transform.eulerAngles.y,
+                RollAngle: rollAngle,
+                
+                PitchAngleSpeed: transformedAngularVelocity.x * Mathf.Rad2Deg,
+                YawAngleSpeed: transformedAngularVelocity.y * Mathf.Rad2Deg,
+                RollAngleSpeed: transformedAngularVelocity.z * Mathf.Rad2Deg
             );
 
             return stats;
