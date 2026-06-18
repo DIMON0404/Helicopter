@@ -24,7 +24,11 @@ namespace SimulatorModules.HeloMainModule
             float pitchAngle = Vector3.SignedAngle(flatForward, modelTransform.forward, modelTransform.right);
             Vector3 angularVelocity = modelTransform.InverseTransformDirection(parts.Model.angularVelocity);
 
-            if (MathUtils.ApproximatelyEqual(pitchAngle, 0f) && MathUtils.ApproximatelyEqual(angularVelocity.x, 0))
+            Vector3 localVelocity = modelTransform.InverseTransformDirection(parts.Model.linearVelocity);
+            float speed = Mathf.Abs(localVelocity.z);
+            float torqueModifier = 1f / (speed + 1f);
+            
+            if (MathUtils.ApproximatelyEqual(pitchAngle, 0f) && MathUtils.ApproximatelyEqual(angularVelocity.x, 0) && MathUtils.ApproximatelyEqual(torqueModifier, 1f))
             {
                 // Autoleveling is not required
                 return;
@@ -48,9 +52,7 @@ namespace SimulatorModules.HeloMainModule
             float torqueMagnitude = parts.Model.mass * Physics.gravity.magnitude * parts.RotorToMassDistance *
                                     Mathf.Sin(pitchAngleRad);
 
-            float dampingTorque = -angularVelocity.x * parts.InertiaTensor.x * autoLeveling.DampingValue; 
-            
-            parts.Model.AddRelativeTorque(Vector3.right * (-torqueMagnitude + dampingTorque), ForceMode.Force);
+            parts.Model.AddRelativeTorque(-torqueMagnitude * torqueModifier * Vector3.right, ForceMode.Force);
         }
     }
 }

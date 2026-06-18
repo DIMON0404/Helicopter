@@ -15,6 +15,11 @@ namespace SimulatorModules.HeloMainModule
             parts.Model.centerOfMass = parts.MassCenter.localPosition;
         }
 
+        private void FixedUpdate()
+        {
+            ApplyDamping();
+        }
+
         public void ApplyThrust(IThrustApply.Thrust thrust)
         {
             parts.Model.AddForceAtPosition(parts.RotorPoint.up * thrust.ThrustValue, parts.RotorPoint.position, ForceMode.Force);

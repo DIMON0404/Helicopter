@@ -16,5 +16,5 @@ MonoBehaviour:
   pitchApplyTime: 0.2
   pitchResetTime: 0.2
   pitchDamping: 4
-  deadZoneAngle: 0.1
-  deadZoneVelocity: 0.05
+  deadZoneAngle: 0.02
+  deadZoneVelocity: 0.01
