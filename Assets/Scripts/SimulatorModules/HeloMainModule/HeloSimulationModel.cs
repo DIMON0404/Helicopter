@@ -30,11 +30,11 @@ namespace SimulatorModules.HeloMainModule
             Rigidbody model = parts.Model;
             Vector3 transformForward = model.transform.forward;
             Vector3 flatForward = Vector3.ProjectOnPlane(transformForward, Vector3.up).normalized;
-            float pitchAngle = Vector3.SignedAngle(flatForward, transformForward, Vector3.right);
+            float pitchAngle = Vector3.SignedAngle(flatForward, transformForward, model.transform.right);
 
             Vector3 transformRight = model.transform.right;
             Vector3 flatRight = Vector3.ProjectOnPlane(transformRight, Vector3.up).normalized;
-            float rollAngle =  Vector3.SignedAngle(flatRight, transformRight, Vector3.back);
+            float rollAngle =  Vector3.SignedAngle(flatRight, transformRight, -model.transform.forward);
 
             Vector3 transformedVelocity = model.transform.InverseTransformDirection(model.linearVelocity);
             Vector3 transformedAngularVelocity = model.transform.InverseTransformDirection(model.angularVelocity);
@@ -54,7 +54,7 @@ namespace SimulatorModules.HeloMainModule
                 
                 PitchAngleSpeed: transformedAngularVelocity.x * Mathf.Rad2Deg,
                 YawAngleSpeed: transformedAngularVelocity.y * Mathf.Rad2Deg,
-                RollAngleSpeed: transformedAngularVelocity.z * Mathf.Rad2Deg
+                RollAngleSpeed: -transformedAngularVelocity.z * Mathf.Rad2Deg
             );
 
             return stats;
