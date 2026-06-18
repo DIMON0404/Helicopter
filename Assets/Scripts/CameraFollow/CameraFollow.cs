@@ -10,7 +10,7 @@ namespace CameraFollow
         [SerializeField] private float allowedAngle;
         [SerializeField] private float distance;
         [SerializeField] private float angleForce;
-        [SerializeField] private float distanceForce;
+        [SerializeField] private float cameraSpeed;
         
         private void Start()
         {
@@ -21,26 +21,19 @@ namespace CameraFollow
 
         private void LateUpdate()
         {
-            
             Vector3 targetPosition = CalculateTargetPosition();
 
             Vector3 directionVector = targetPosition - transform.position;
             float distanceScalar = directionVector.magnitude;
             float relativeDifference = distanceScalar / distance;
-            float speed = (relativeDifference * relativeDifference + 1f) * distanceForce;
-            float delta = speed * Time.deltaTime;
 
-            if (distanceScalar - delta < 0f)
-            {
-                transform.position = targetPosition;
-            }
-            else
-            {
-                Vector3 vectorDelta = delta * directionVector.normalized;
-                transform.position += vectorDelta;
-            }
-
-            transform.LookAt(followedObject);
+            float deltaStep = (relativeDifference > 1f ? relativeDifference : 1f) * Time.deltaTime * cameraSpeed;
+            transform.Translate(deltaStep * directionVector, Space.World);
+            
+            directionVector = followedObject.position - transform.position;
+            Quaternion targetRotation = Quaternion.LookRotation(directionVector, Vector3.up);
+            float angle = Quaternion.Angle(transform.rotation, targetRotation);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, angle);
         }
 
         private Vector3 CalculateTargetPosition()

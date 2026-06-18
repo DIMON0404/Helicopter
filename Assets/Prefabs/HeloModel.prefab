@@ -505,6 +505,7 @@ MonoBehaviour:
   pitchModule: {fileID: 448218080215794637}
   rollModule: {fileID: 7786423604672353737}
   yawModule: {fileID: 2237930131964349935}
+  uiStats: {fileID: 0}
 --- !u!114 &1837639980027381301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,7 +547,7 @@ Rigidbody:
   m_ImplicitTensor: 0
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!1 &6278430108375193773
@@ -895,6 +896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Pitch.PitchModule
   pitchConfig: {fileID: 11400000, guid: 7b825378ecdac814cb7e2739c257e7be, type: 2}
+  pitchDashboard: {fileID: 0}
 --- !u!114 &7786423604672353737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -908,6 +910,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Roll.RollModule
   rollConfig: {fileID: 11400000, guid: f83d9983adba4f146be273ab9f4eef0e, type: 2}
+  rollDashboard: {fileID: 0}
 --- !u!114 &2237930131964349935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -921,3 +924,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.Yaw.YawModule
   yawConfig: {fileID: 11400000, guid: 870a6ddbfd16a994a96aaa57722bd8e4, type: 2}
+  yawDashboard: {fileID: 0}
