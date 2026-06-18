@@ -56,15 +56,9 @@ namespace SimulatorModules.Pitch
         private void FixedUpdate()
         {
             smoothForceApply.Advance(Time.fixedDeltaTime);
-
-            if (smoothForceApply.CurrentValue != 0f)
-            {
-                pitchApplyObject.ApplyPitch(new IPitchApply.Pitch(smoothForceApply.CurrentValue * pitchConfig.PitchForce * thrustProvider.CurrentThrustValue));
-            }
-            else
-            {
-                pitchApplyObject.ApplyAutoLeveling(autoLeveling);
-            }
+            pitchApplyObject.ApplyPitch(new IPitchApply.Pitch(
+                smoothForceApply.CurrentValue * pitchConfig.PitchForce * thrustProvider.CurrentThrustValue,
+                autoLeveling));
         }
     }
 }

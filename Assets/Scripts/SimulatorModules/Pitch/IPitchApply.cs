@@ -4,9 +4,7 @@
     {
         public void ApplyPitch(Pitch pitch);
         
-        public void ApplyAutoLeveling(PitchAutoLeveling autoLeveling);
-        
-        public sealed record Pitch(float PitchValue);
+        public sealed record Pitch(float PitchValue, PitchAutoLeveling PitchAutoLeveling);
 
         public sealed record PitchAutoLeveling(
             float DampingValue,

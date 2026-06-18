@@ -8,6 +8,12 @@ namespace SimulatorModules.HeloMainModule
     {
         public void ApplyPitch(IPitchApply.Pitch pitch)
         {
+            if (pitch.PitchValue == 0f)
+            {
+                ApplyAutoLeveling(pitch.PitchAutoLeveling);
+                return;
+            }
+            
             parts.Model.AddRelativeTorque(Vector3.right * pitch.PitchValue, ForceMode.Force);
         }
 
@@ -20,7 +26,7 @@ namespace SimulatorModules.HeloMainModule
 
             if (MathUtils.ApproximatelyEqual(pitchAngle, 0f) && MathUtils.ApproximatelyEqual(angularVelocity.x, 0))
             {
-                Debug.LogWarning("No autoleveling");
+                // Autoleveling is not required
                 return;
             }
 
@@ -34,7 +40,7 @@ namespace SimulatorModules.HeloMainModule
                 currentAngles.x = 0f;
                 parts.Model.MoveRotation(Quaternion.Euler(currentAngles));
                 
-                Debug.LogError("Autostop");
+                // Apply autoleveling deadzone: freeze model
                 return;
             }
             

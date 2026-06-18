@@ -14,13 +14,20 @@ namespace SimulatorModules.Roll
         private IRollApply rollApplyObject;
         private SmoothForceApply smoothForceApply;
         private IThrustProvider thrustProvider;
-
+        
+        private IRollApply.RollAutoLeveling autoLeveling;
+        
         public void Init(IRollApply rollApplyParam, IThrustProvider thrustProviderParam)
         {
             rollApplyObject = rollApplyParam;
             smoothForceApply = new SmoothForceApply(new SmoothForceApply.SmoothForceApplyParams(
                 rollConfig.RollApplyTime, rollConfig.RollResetTime));
             thrustProvider = thrustProviderParam;
+            
+            autoLeveling = new IRollApply.RollAutoLeveling(
+                rollConfig.RollDamping,
+                rollConfig.DeadZoneAngle,
+                rollConfig.DeadZoneVelocity);
         }
         
         public void ApplyRight(float value)
@@ -49,11 +56,9 @@ namespace SimulatorModules.Roll
         private void FixedUpdate()
         {
             smoothForceApply.Advance(Time.fixedDeltaTime);
-
-            if (smoothForceApply.CurrentValue != 0f)
-            {
-                rollApplyObject.ApplyRoll(new IRollApply.Roll(smoothForceApply.CurrentValue * rollConfig.RollForce * thrustProvider.CurrentThrustValue));
-            }
+            rollApplyObject.ApplyRoll(new IRollApply.Roll(
+                smoothForceApply.CurrentValue * rollConfig.RollForce * thrustProvider.CurrentThrustValue,
+                autoLeveling));
         }
     }
 }

@@ -15,3 +15,6 @@ MonoBehaviour:
   rollForce: 24000
   rollApplyTime: 0.2
   rollResetTime: 0.2
+  rollDamping: 1
+  deadZoneAngle: 0.02
+  deadZoneVelocity: 0.01
