@@ -522,6 +522,7 @@ MonoBehaviour:
     model: {fileID: 2765317669094243844}
     massCenter: {fileID: 687026831074165854}
     rotorPoint: {fileID: 4122651113661004257}
+    tail: {fileID: 4626353316830423274}
     size: {x: 3, y: 6, z: 14}
 --- !u!54 &2765317669094243844
 Rigidbody:

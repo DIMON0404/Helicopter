@@ -18,6 +18,7 @@ namespace SimulatorModules.HeloMainModule
         private void FixedUpdate()
         {
             ApplyDamping();
+            HandleTailInfluence();
         }
 
         public void ApplyThrust(IThrustApply.Thrust thrust)
@@ -66,11 +67,13 @@ namespace SimulatorModules.HeloMainModule
             [SerializeField] private Rigidbody model;
             [SerializeField] private Transform massCenter;
             [SerializeField] private Transform rotorPoint;
+            [SerializeField] private Transform tail;
             [SerializeField] private Vector3 size;
             
             public Rigidbody Model => model;
             public Transform MassCenter => massCenter;
             public Transform RotorPoint => rotorPoint;
+            public Transform Tail => tail;
             public float RotorToMassDistance { get; private set; }
             public Vector3 InertiaTensor {get; private set;}
             
