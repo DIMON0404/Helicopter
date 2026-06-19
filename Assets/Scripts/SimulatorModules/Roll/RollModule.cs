@@ -1,5 +1,4 @@
-﻿using System;
-using SimulatorModules.Thrust;
+﻿using SimulatorModules.Thrust;
 using SimulatorModules.Utils;
 using UI;
 using UnityEngine;

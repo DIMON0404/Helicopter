@@ -16,5 +16,5 @@ MonoBehaviour:
   dragResistance: {x: 0.05, y: 0.07, z: 0.01}
   tailYawFactor: 0.02
   tailPitchFactor: 0.005
-  groundEffectHeight: 10
+  groundEffectHeight: 50
   groundEffectMultiplier: 1.2

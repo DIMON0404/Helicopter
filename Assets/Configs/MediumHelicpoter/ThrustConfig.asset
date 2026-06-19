@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d39fe49684a04441aa3c63dfb806cf4a, type: 3}
   m_Name: ThrustConfig
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.ThrustConfig
-  targetThrustTime: 3
+  targetThrustTime: 2
   actualThrustRiseTime: 3
   actualThrustFallTime: 1.5
   thrustForce: 122625
-  groundEffectHeight: 50
-  groundEffectMultiplier: 1.2
