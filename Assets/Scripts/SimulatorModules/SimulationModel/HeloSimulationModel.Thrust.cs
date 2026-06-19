@@ -18,6 +18,14 @@ namespace SimulatorModules.SimulationModel
             parts.Model.AddForceAtPosition(thrust.ThrustValue * thrustForceMultiplier * parts.RotorPoint.up,
                 parts.RotorPoint.position,
                 ForceMode.Force);
+            
+            RotatePropellers(parts.PropellersParent, thrust.ThrustNormalized);
+        }
+
+        private void RotatePropellers(Transform propellersParent, float forceMultiplier)
+        {
+            float maxAngles = 720f;
+            propellersParent.Rotate(propellersParent.up, forceMultiplier * maxAngles * Time.deltaTime, Space.World);
         }
     }
 }

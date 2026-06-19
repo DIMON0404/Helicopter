@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: SimulationConfig
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.SimulationModel.SimulationConfig
   dampingForce: {x: 1, y: 1, z: 1}
-  dragResistance: {x: 0.05, y: 0.07, z: 0.01}
+  dragResistance: {x: 0.25, y: 0.37, z: 0.1}
   tailYawFactor: 0.02
-  tailPitchFactor: 0.005
+  tailPitchFactor: 0.0025
   groundEffectHeight: 50
   groundEffectMultiplier: 1.2
+  gravity: 9.81

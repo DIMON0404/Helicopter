@@ -32,12 +32,14 @@ namespace SimulatorModules.SimulationModel
             [SerializeField] private Transform tail;
             [SerializeField] private Vector3 size;
             [SerializeField] private Transform bottomPoint;
+            [SerializeField] private Transform propellersParent;
             
             public Rigidbody Model => model;
             public Transform MassCenter => massCenter;
             public Transform RotorPoint => rotorPoint;
             public Transform Tail => tail;
             public Transform BottomPoint => bottomPoint;
+            public Transform PropellersParent => propellersParent;
             public float RotorToMassDistance { get; private set; }
             public Vector3 InertiaTensor {get; private set;}
             

@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "name": "Game",
+    "maps": [
+        {
+            "name": "GameDefault",
+            "id": "f629bf2d-2b27-4e41-bfe0-4b1dec912b0c",
+            "actions": [
+                {
+                    "name": "Exit",
+                    "type": "Button",
+                    "id": "5a2ebfa4-6e93-4c30-8983-9d32f8bfc39d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6f594c2d-9732-439a-98a9-acb027d50678",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Exit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
