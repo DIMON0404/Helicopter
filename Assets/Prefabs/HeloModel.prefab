@@ -490,6 +490,7 @@ GameObject:
   - component: {fileID: 5222465039180043512}
   - component: {fileID: 1837639980027381301}
   - component: {fileID: 2765317669094243844}
+  - component: {fileID: 1757491992816983203}
   m_Layer: 0
   m_Name: HeloModel
   m_TagString: Untagged
@@ -531,7 +532,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1d626aeca1f8a9448ab9c6f79159b06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimulatorModules.HeloMainModule.HeloModule
-  inputManager: {fileID: 0}
   heloSimulationModel: {fileID: 1837639980027381301}
   thrustModule: {fileID: 4320197838314330036}
   pitchModule: {fileID: 448218080215794637}
@@ -580,11 +580,177 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 0
   m_ImplicitTensor: 0
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1757491992816983203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6053320383316464301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: f59e338145c8a1e499ac56a1f1566bf0, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnPitchUpCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 5016dc8f-6551-463c-9e7f-3da5c6b41c70
+    m_ActionName: 'Helicopter Default/PitchUp[/Keyboard/w]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnPitchDownCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: aa3312a9-1e27-4fba-9b3d-59fc4fd1b911
+    m_ActionName: 'Helicopter Default/PitchDown[/Keyboard/s]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnRollLeftCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 9be5223e-40f0-4294-8b5d-d1d68aa8d4f2
+    m_ActionName: 'Helicopter Default/RollLeft[/Keyboard/a]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnRollRightCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c3056201-d777-467a-ab69-44f77711c526
+    m_ActionName: 'Helicopter Default/RollRight[/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnYawLeftCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 9b166017-fd75-4517-9148-d8fbf32cd4bf
+    m_ActionName: 'Helicopter Default/YawLeft[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnYawRightCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4a04b607-93d8-4bb0-b820-aea85027903a
+    m_ActionName: 'Helicopter Default/YawRight[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnThrustUpCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 980cecdf-5c0c-4d86-9a06-9a22c9ea75a0
+    m_ActionName: 'Helicopter Default/ThrustUp[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5222465039180043512}
+        m_TargetAssemblyTypeName: SimulatorModules.HeloMainModule.HeloMainModule,
+          Assembly-CSharp
+        m_MethodName: OnThrustDownCommand
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4b947dad-6488-4c2a-a27e-5617c0c07d8d
+    m_ActionName: 'Helicopter Default/ThrustDown[/Keyboard/leftCtrl]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Helicopter Default
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &6278430108375193773
 GameObject:
   m_ObjectHideFlags: 0

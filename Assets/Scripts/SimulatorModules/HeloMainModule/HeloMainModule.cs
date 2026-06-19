@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Input;
 using SimulatorModules.Pitch;
@@ -9,9 +10,8 @@ using UnityEngine;
 
 namespace SimulatorModules.HeloMainModule
 {
-    public sealed partial class HeloMainModule : MonoBehaviour, ICommandReceiver
+    public sealed partial class HeloMainModule : MonoBehaviour
     {
-        [SerializeField] private InputManager inputManager;
         [SerializeField] private HeloSimulationModel heloSimulationModel;
         
         [SerializeField] private ThrustModule thrustModule;
@@ -19,9 +19,10 @@ namespace SimulatorModules.HeloMainModule
         [SerializeField] private RollModule rollModule;
         [SerializeField] private YawModule yawModule;
 
+        private readonly HashSet<Command> activeCommands = new(16);
+        
         private void Start()
         {
-            inputManager.SubscribeToCommand(this);
             thrustModule.Init(heloSimulationModel);
             pitchModule.Init(heloSimulationModel, thrustModule);
             rollModule.Init(heloSimulationModel, thrustModule);
@@ -31,9 +32,11 @@ namespace SimulatorModules.HeloMainModule
         private void Update()
         {
             UpdateStats();
+            CommandsScope commandsScope = new CommandsScope(activeCommands, Time.deltaTime);
+            ProcessCommands(commandsScope);
         }
 
-        public void OnCommands(CommandsScope commands)
+        private void ProcessCommands(CommandsScope commands)
         {
             ProcessThrustCommands(commands);
             ProcessPitchCommands(commands);

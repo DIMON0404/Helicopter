@@ -49,7 +49,7 @@ namespace SimulatorModules.SimulationModel
             }
             
             float pitchAngleRad = pitchAngle * Mathf.Deg2Rad;
-            float torqueMagnitude = parts.Model.mass * Physics.gravity.magnitude * parts.RotorToMassDistance *
+            float torqueMagnitude = parts.Model.mass * simulationConfig.Gravity * parts.RotorToMassDistance *
                                     Mathf.Sin(pitchAngleRad);
 
             parts.Model.AddRelativeTorque(-torqueMagnitude * torqueModifier * Vector3.right, ForceMode.Force);

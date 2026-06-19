@@ -13457,17 +13457,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
---- !u!114 &1605064026019045573 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1106584304345405783, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
-  m_PrefabInstance: {fileID: 1605064026019045572}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6ed86096cb841e984d9596b0a26de78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputManager
 --- !u!114 &1605064026019045574 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3269518013224699827, guid: 2bcec9ce4de8475428a8a7857948007a, type: 3}
@@ -13580,7 +13569,7 @@ PrefabInstance:
     - target: {fileID: 5222465039180043512, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
       propertyPath: inputManager
       value: 
-      objectReference: {fileID: 1605064026019045573}
+      objectReference: {fileID: 0}
     - target: {fileID: 5591249724351363709, guid: 0667f174e84e7464cb1a1e913e260d87, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1

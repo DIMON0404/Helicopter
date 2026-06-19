@@ -18,6 +18,7 @@ namespace SimulatorModules.SimulationModel
         private void FixedUpdate()
         {
             ApplyDamping();
+            ApplyGravity();
             ApplyDrag();
             HandleTailInfluence();
         }

@@ -2,5 +2,5 @@
 
 namespace Input
 {
-    public record CommandsScope(IReadOnlyList<Command> Commands, float DeltaTime);
+    public record CommandsScope(IReadOnlyCollection<Command> Commands, float DeltaTime);
 }
