@@ -1,13 +1,13 @@
 ﻿using UnityEngine;
 
-namespace SimulatorModules.HeloMainModule
+namespace SimulatorModules.SimulationModel
 {
     public partial class HeloSimulationModel
     {
         private void HandleTailInfluence()
         {
-            float yawForce = .02f * parts.Model.mass;
-            float pitchForce = .005f * parts.Model.mass;
+            float yawForce = simulationConfig.TailYawFactor * parts.Model.mass;
+            float pitchForce = simulationConfig.TailPitchFactor * parts.Model.mass;
             Vector3 stabilizationForce = new Vector3(yawForce, pitchForce, 0);
             
             Vector3 tailVelocity = parts.Model.GetPointVelocity(parts.Tail.position);

@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 using Input;
 using SimulatorModules.Pitch;
@@ -11,7 +10,7 @@ namespace SimulatorModules.HeloMainModule
     public sealed partial class HeloMainModule : MonoBehaviour, ICommandReceiver
     {
         [SerializeField] private InputManager inputManager;
-        [SerializeField] private HeloSimulationModel heloSimulationModel;
+        [SerializeField] private SimulationModel.HeloSimulationModel heloSimulationModel;
         
         [SerializeField] private ThrustModule thrustModule;
         [SerializeField] private PitchModule pitchModule;

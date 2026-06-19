@@ -1,7 +1,7 @@
 ﻿using SimulatorModules.Yaw;
 using UnityEngine;
 
-namespace SimulatorModules.HeloMainModule
+namespace SimulatorModules.SimulationModel
 {
     public partial class HeloSimulationModel : IYawApply
     {

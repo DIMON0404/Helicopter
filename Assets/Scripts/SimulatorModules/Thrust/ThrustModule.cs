@@ -66,7 +66,7 @@ namespace SimulatorModules
             {
                 return;
             }
-            
+
             thrustApplyObject.ApplyThrust(new IThrustApply.Thrust(currentThrustValue * thrustConfig.ThrustForce));
         }
 

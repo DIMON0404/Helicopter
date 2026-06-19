@@ -10,6 +10,7 @@ namespace SimulatorModules.Thrust
         [SerializeField] private float actualThrustFallTime = 1.5f;
         [SerializeField] private float thrustForce = 1f;
 
+
         public float TargetThrustTime => targetThrustTime;
         public float ActualThrustRiseTime => actualThrustRiseTime;
         public float ActualThrustFallTime => actualThrustFallTime;

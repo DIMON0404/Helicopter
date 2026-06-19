@@ -16,3 +16,5 @@ MonoBehaviour:
   actualThrustRiseTime: 3
   actualThrustFallTime: 1.5
   thrustForce: 122625
+  groundEffectHeight: 50
+  groundEffectMultiplier: 1.2

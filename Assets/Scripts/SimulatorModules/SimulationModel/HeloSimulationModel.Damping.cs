@@ -1,12 +1,12 @@
 ﻿using UnityEngine;
 
-namespace SimulatorModules.HeloMainModule
+namespace SimulatorModules.SimulationModel
 {
     public partial class HeloSimulationModel
     {
         private void ApplyDamping()
         {
-            Vector3 dampingForce = Vector3.one;
+            Vector3 dampingForce = simulationConfig.DampingForce;
             var modelTransform = parts.Model.transform;
             
             Vector3 angularVelocity = modelTransform.InverseTransformDirection(parts.Model.angularVelocity);

@@ -1,13 +1,13 @@
 ﻿using System;
-using SimulatorModules.Thrust;
 using UI;
 using UnityEngine;
 
-namespace SimulatorModules.HeloMainModule
+namespace SimulatorModules.SimulationModel
 {
-    public sealed partial class HeloSimulationModel : MonoBehaviour, IThrustApply
+    public sealed partial class HeloSimulationModel : MonoBehaviour
     {
         [SerializeField] private Parts parts;
+        [SerializeField] private SimulationConfig simulationConfig;
 
         private void Awake()
         {
@@ -18,12 +18,8 @@ namespace SimulatorModules.HeloMainModule
         private void FixedUpdate()
         {
             ApplyDamping();
+            ApplyDrag();
             HandleTailInfluence();
-        }
-
-        public void ApplyThrust(IThrustApply.Thrust thrust)
-        {
-            parts.Model.AddForceAtPosition(parts.RotorPoint.up * thrust.ThrustValue, parts.RotorPoint.position, ForceMode.Force);
         }
 
         public UIStats.Stats CollectStats()
@@ -39,11 +35,15 @@ namespace SimulatorModules.HeloMainModule
 
             Vector3 transformedVelocity = model.transform.InverseTransformDirection(model.linearVelocity);
             Vector3 transformedAngularVelocity = model.transform.InverseTransformDirection(model.angularVelocity);
+
+            float attitude = Physics.Raycast(parts.BottomPoint.position, Vector3.down, out RaycastHit hit)
+                ? hit.distance
+                : parts.BottomPoint.position.y;
             
             UIStats.Stats stats = new UIStats.Stats(
                 XPose: parts.MassCenter.position.x,
                 YPose: parts.MassCenter.position.z,
-                Attitude: parts.MassCenter.position.y,
+                Attitude: attitude,
 
                 AttitudeSpeed: model.linearVelocity.y,
                 ForwardSpeed: transformedVelocity.z,
@@ -69,11 +69,13 @@ namespace SimulatorModules.HeloMainModule
             [SerializeField] private Transform rotorPoint;
             [SerializeField] private Transform tail;
             [SerializeField] private Vector3 size;
+            [SerializeField] private Transform bottomPoint;
             
             public Rigidbody Model => model;
             public Transform MassCenter => massCenter;
             public Transform RotorPoint => rotorPoint;
             public Transform Tail => tail;
+            public Transform BottomPoint => bottomPoint;
             public float RotorToMassDistance { get; private set; }
             public Vector3 InertiaTensor {get; private set;}
             
